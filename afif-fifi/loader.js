@@ -4,6 +4,8 @@
 // ===================================
 const loader = document.getElementById("loader-wrapper");
 const cover = document.getElementById("coverPage");
+const loaderName = loader?.querySelector(".loader-name");
+
 
 // ===================================
 // LOADER STATE
@@ -12,59 +14,87 @@ let pageLoaded = document.readyState === "complete";
 let animationFinished = false;
 let loaderFinished = false;
 
-// ===================================
-// START LOADER ANIMATION
-// ===================================
-const loaderName = loader.querySelector(".loader-name");
-
-loaderName.addEventListener("animationend", (event) => {
-
-  if (event.animationName !== "revealLoaderName") return;
-
-  animationFinished = true;
-
-  tryFinishLoader();
-
-}, { once: true });
 
 // ===================================
-// PAGE FINISHED LOADING
+// START LOADER
 // ===================================
-window.addEventListener("load", () => {
+if (loader && cover && loaderName) {
 
-  pageLoaded = true;
+  loader.classList.add("show");
 
-  tryFinishLoader();
 
-}, { once: true });
+  // ===================================
+  // NAME ANIMATION FINISHED
+  // ===================================
+  loaderName.addEventListener("animationend", (event) => {
 
-// ===================================
-// CHECK LOADER CONDITIONS
-// ===================================
-function tryFinishLoader() {
+    if (event.animationName !== "revealLoaderName") return;
 
-  if (!pageLoaded || !animationFinished || loaderFinished) {
-    return;
-  }
+    // Waktu menikmati tampilan loader
+    setTimeout(() => {
 
-  loaderFinished = true;
+      animationFinished = true;
 
-  // Hide loader
-  loader.classList.add("hide");
+      tryFinishLoader();
 
-  // Show cover after fade-out
-  loader.addEventListener("transitionend", (event) => {
+    }, 900);
 
-    if (event.target !== loader || event.propertyName !== "opacity") {
+  }, { once: true });
+
+
+  // ===================================
+  // PAGE FINISHED LOADING
+  // ===================================
+  window.addEventListener("load", () => {
+
+    pageLoaded = true;
+
+    tryFinishLoader();
+
+  }, { once: true });
+
+
+  // ===================================
+  // CHECK LOADER CONDITIONS
+  // ===================================
+  function tryFinishLoader() {
+
+    if (!pageLoaded || !animationFinished || loaderFinished) {
       return;
     }
 
-    cover.classList.remove("hidden");
+    loaderFinished = true;
 
-    requestAnimationFrame(() => {
-      cover.classList.add("show");
-    });
+    // Hide loader
+    loader.classList.add("hide");
 
-  }, { once: true });
+
+    // ===================================
+    // SHOW COVER AFTER FADE OUT
+    // ===================================
+    loader.addEventListener("transitionend", (event) => {
+
+      if (
+        event.target !== loader ||
+        event.propertyName !== "opacity"
+      ) {
+        return;
+      }
+
+      cover.classList.remove("hidden");
+
+      requestAnimationFrame(() => {
+
+        setTimeout(() => {
+
+          cover.classList.add("show");
+
+        }, 120);
+
+      });
+
+    }, { once: true });
+
+  }
 
 }
