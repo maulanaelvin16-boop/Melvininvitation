@@ -63,7 +63,7 @@ LOADER NAME
 
 /* ---- Animation Trigger ---- */
 #loader-wrapper.show .loader-name {
-  animation: revealLoaderName 0.6s ease 0.3s forwards;
+  animation: revealLoaderName 0.8s ease 0.50s forwards;
 }
   
 /* ================================================
@@ -73,7 +73,7 @@ HIDE STATE
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
 /* =====================================
@@ -123,6 +123,6 @@ LOADER MONOGRAM
 /* ---- Animation Trigger ---- */
 #loader-wrapper.show .loader-monogram {
   animation:
-    revealMonogram 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    monogramHeartbeat 3.5s ease-in-out 0.8s infinite;
+    revealMonogram 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    monogramHeartbeat 3.5s ease-in-out 1.2s infinite;
 }
