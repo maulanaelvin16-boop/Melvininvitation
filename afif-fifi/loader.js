@@ -1,100 +1,50 @@
 
-// ===================================
-// ELEMENT
-// ===================================
 const loader = document.getElementById("loader-wrapper");
 const cover = document.getElementById("coverPage");
-const loaderName = loader?.querySelector(".loader-name");
 
+const LOADER = {
+  MONOGRAM_REVEAL: 1200,
+  MONOGRAM_HOLD: 1800,
+  NAME_REVEAL: 800,
+  FINAL_HOLD: 1800,
+  FADE_OUT: 800
+};
 
-// ===================================
-// LOADER STATE
-// ===================================
-let pageLoaded = document.readyState === "complete";
-let animationFinished = false;
-let loaderFinished = false;
+let pageLoaded = false;
+let timelineFinished = false;
 
+startLoaderTimeline();
 
-// ===================================
-// START LOADER
-// ===================================
-if (loader && cover && loaderName) {
+window.addEventListener("load", () => {
+  pageLoaded = true;
+  tryFinishLoader();
+});
 
-  loader.classList.add("show");
+function startLoaderTimeline() {
+  const totalDuration =
+    LOADER.MONOGRAM_REVEAL +
+    LOADER.MONOGRAM_HOLD +
+    LOADER.NAME_REVEAL +
+    LOADER.FINAL_HOLD;
 
-
-  // ===================================
-  // NAME ANIMATION FINISHED
-  // ===================================
-  loaderName.addEventListener("animationend", (event) => {
-
-    if (event.animationName !== "revealLoaderName") return;
-
-    // Waktu menikmati tampilan loader
-    setTimeout(() => {
-
-      animationFinished = true;
-
-      tryFinishLoader();
-
-    }, 900);
-
-  }, { once: true });
-
-
-  // ===================================
-  // PAGE FINISHED LOADING
-  // ===================================
-  window.addEventListener("load", () => {
-
-    pageLoaded = true;
-
+  setTimeout(() => {
+    timelineFinished = true;
     tryFinishLoader();
+  }, totalDuration);
+}
 
-  }, { once: true });
+function tryFinishLoader() {
+  if (!pageLoaded || !timelineFinished) return;
 
+  loader.classList.add("hide");
 
-  // ===================================
-  // CHECK LOADER CONDITIONS
-  // ===================================
-  function tryFinishLoader() {
+  setTimeout(() => {
+    cover.classList.remove("hidden");
 
-    if (!pageLoaded || !animationFinished || loaderFinished) {
-      return;
-    }
-
-    loaderFinished = true;
-
-    // Hide loader
-    loader.classList.add("hide");
-
-
-    // ===================================
-    // SHOW COVER AFTER FADE OUT
-    // ===================================
-    loader.addEventListener("transitionend", (event) => {
-
-      if (
-        event.target !== loader ||
-        event.propertyName !== "opacity"
-      ) {
-        return;
-      }
-
-      cover.classList.remove("hidden");
-
-      requestAnimationFrame(() => {
-
-        setTimeout(() => {
-
-          cover.classList.add("show");
-
-        }, 120);
-
-      });
-
-    }, { once: true });
-
-  }
-
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        cover.classList.add("show");
+      }, 120);
+    });
+  }, LOADER.FADE_OUT);
 }
