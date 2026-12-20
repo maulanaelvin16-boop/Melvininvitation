@@ -9,11 +9,11 @@ const cover = document.getElementById("coverPage");
 // LOADER TIMELINE
 // ===================================
 const LOADER = {
-  MONOGRAM_REVEAL: 1200,
-  MONOGRAM_HOLD: 1800,
-  NAME_REVEAL: 800,
-  FINAL_HOLD: 1800,
-  FADE_OUT: 800
+  MONOGRAM_REVEAL: 1000,
+  MONOGRAM_HOLD: 1000,
+  NAME_REVEAL: 600,
+  FINAL_HOLD: 800,
+  FADE_OUT: 500
 };
 
 
