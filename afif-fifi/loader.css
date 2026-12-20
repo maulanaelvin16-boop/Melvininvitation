@@ -121,6 +121,6 @@ LOADER MONOGRAM
 /* ---- Animation Trigger ---- */
 #loader-wrapper.show .loader-monogram {
   animation:
-    revealMonogram 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    revealMonogram 1s cubic-bezier(0.22, 1, 0.36, 1) forwards,
     monogramHeartbeat 3.5s ease-in-out 1s infinite;
 }
