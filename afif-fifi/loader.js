@@ -1,97 +1,70 @@
+
 // ===================================
 // ELEMENT
 // ===================================
 const loader = document.getElementById("loader-wrapper");
 const cover = document.getElementById("coverPage");
 
-
-// ===================================
-// LOADER TIMELINE
-// ===================================
-const LOADER = {
-  MONOGRAM_REVEAL: 1000,
-  MONOGRAM_HOLD: 1000,
-  NAME_REVEAL: 600,
-  FINAL_HOLD: 800,
-  FADE_OUT: 500
-};
-
-
 // ===================================
 // LOADER STATE
 // ===================================
-let pageLoaded = false;
-let timelineFinished = false;
-
+let pageLoaded = document.readyState === "complete";
+let animationFinished = false;
+let loaderFinished = false;
 
 // ===================================
-// START LOADER IMMEDIATELY
+// START LOADER ANIMATION
 // ===================================
-startLoaderTimeline();
+const loaderName = loader.querySelector(".loader-name");
 
+loaderName.addEventListener("animationend", (event) => {
+
+  if (event.animationName !== "revealLoaderName") return;
+
+  animationFinished = true;
+
+  tryFinishLoader();
+
+}, { once: true });
 
 // ===================================
 // PAGE FINISHED LOADING
 // ===================================
 window.addEventListener("load", () => {
-  
+
   pageLoaded = true;
-  
+
   tryFinishLoader();
-  
-});
 
-
-// ===================================
-// LOADER TIMELINE
-// ===================================
-function startLoaderTimeline() {
-  
-  const totalDuration =
-    LOADER.MONOGRAM_REVEAL +
-    LOADER.MONOGRAM_HOLD +
-    LOADER.NAME_REVEAL +
-    LOADER.FINAL_HOLD;
-  
-  
-  setTimeout(() => {
-    
-    timelineFinished = true;
-    
-    tryFinishLoader();
-    
-  }, totalDuration);
-  
-}
-
+}, { once: true });
 
 // ===================================
-// WAIT FOR BOTH
+// CHECK LOADER CONDITIONS
 // ===================================
 function tryFinishLoader() {
-  
-  if (!pageLoaded || !timelineFinished) {
+
+  if (!pageLoaded || !animationFinished || loaderFinished) {
     return;
   }
-  
-  
+
+  loaderFinished = true;
+
+  // Hide loader
   loader.classList.add("hide");
-  
-  
-  setTimeout(() => {
-    
+
+  // Show cover after fade-out
+  loader.addEventListener("transitionend", (event) => {
+
+    if (event.target !== loader || event.propertyName !== "opacity") {
+      return;
+    }
+
     cover.classList.remove("hidden");
-    
+
     requestAnimationFrame(() => {
-      
-      setTimeout(() => {
-        
-        cover.classList.add("show");
-        
-      }, 120);
-      
+      cover.classList.add("show");
     });
-    
-  }, LOADER.FADE_OUT);
-  
+
+  }, { once: true });
+
 }
