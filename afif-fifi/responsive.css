@@ -1133,6 +1133,39 @@
 
 
 /* ==========================================
+    0-450px
+========================================== */
+@media (max-width: 450px) {
+  .mountain-decoration {
+    width: 83%;
+    max-width: 350px;
+  }
+  
+  .flower-right {
+    bottom: 5%;
+  }
+  
+  .flower-middle-left {
+    width: 65%;
+    max-width: 430px;
+    bottom: -16%;
+    left: 33%;
+  }
+  
+  .flower-middle-right {
+    width: 65%;
+    max-width: 430px;
+    bottom: -16%;
+    right: -30%;
+  }
+  
+  .flower-middle-right-upper {
+    top: 32%;
+  }
+}
+
+
+/* ==========================================
    SMALL MOBILE — 390px ke bawah
    Pengecilan tambahan, bukan pembesaran.
 ========================================== */
