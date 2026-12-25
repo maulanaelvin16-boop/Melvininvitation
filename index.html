@@ -3,11 +3,559 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Melvin Invitation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Melvin Invitation | Digital Wedding Invitation</title>
+  <meta name="description" content="Temukan undangan pernikahan digital yang elegan dan personal bersama Melvin Invitation.">
+
+  <meta name="theme-color" content="#f7f3eb">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ivory: #f7f3eb;
+      --cream: #eee7da;
+      --gold: #b69a68;
+      --gold-light: #d9c7a1;
+      --maroon: #800020;
+      --ink: #332c27;
+      --muted: #887e72;
+      --white: #fffdf9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      width: 100%;
+      min-height: 78px;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(182,154,104,.2);
+      background: rgba(247,243,235,.95);
+    }
+
+    .brand {
+      font-family: "Cinzel", serif;
+      font-size: 19px;
+      letter-spacing: 2px;
+      color: var(--maroon);
+    }
+
+    .brand span {
+      display: block;
+      font-family: "DM Sans", sans-serif;
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-align: center;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 570px;
+      padding: 100px 20px 95px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(182,154,104,.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -190px;
+      left: -140px;
+    }
+
+    .hero::after {
+      bottom: -210px;
+      right: -120px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(35px, 7vw, 68px);
+      font-weight: 400;
+      letter-spacing: 3px;
+      line-height: 1.2;
+      color: var(--maroon);
+    }
+
+    .hero h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(19px, 3vw, 27px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      margin-top: 15px;
+    }
+
+    .hero-description {
+      max-width: 470px;
+      margin: 25px auto 32px;
+      font-size: 13px;
+      line-height: 2;
+      color: var(--muted);
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 14px 29px;
+      background: var(--maroon);
+      color: white;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      background: #5f0018;
+      transform: translateY(-3px);
+    }
+
+    .ornament {
+      width: 75px;
+      height: 1px;
+      background: var(--gold);
+      margin: 28px auto;
+      position: relative;
+    }
+
+    .ornament::after {
+      content: "✦";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0 9px;
+      background: var(--ivory);
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    /* COLLECTION */
+
+    .collection {
+      padding: 85px 7% 105px;
+      background: var(--white);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(29px, 5vw, 42px);
+      font-weight: 400;
+      color: var(--maroon);
+    }
+
+    .section-heading p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.8;
+    }
+
+    .template-grid {
+      max-width: 1080px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 35px;
+    }
+
+    .template-card {
+      background: var(--ivory);
+      padding: 13px;
+      border: 1px solid rgba(182,154,104,.25);
+      transition: .35s;
+    }
+
+    .template-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(51,44,39,.09);
+    }
+
+    .template-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--cream);
+      position: relative;
+    }
+
+    .template-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s;
+    }
+
+    .template-card:hover .template-image img {
+      transform: scale(1.04);
+    }
+
+    .template-info {
+      text-align: center;
+      padding: 25px 12px 15px;
+    }
+
+    .template-category {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .template-info h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 400;
+      color: var(--maroon);
+      margin: 12px 0 8px;
+    }
+
+    .template-info p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 23px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .card-button {
+      padding: 12px 18px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      transition: .3s;
+      border: 1px solid var(--maroon);
+    }
+
+    .preview-button {
+      color: var(--maroon);
+    }
+
+    .preview-button:hover {
+      background: var(--maroon);
+      color: white;
+    }
+
+    .order-button {
+      background: var(--maroon);
+      color: white;
+    }
+
+    .order-button:hover {
+      background: #5f0018;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 55px 20px 30px;
+      text-align: center;
+      background: #332c27;
+      color: var(--white);
+    }
+
+    .footer-brand {
+      font-family: "Cinzel", serif;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+    }
+
+    footer p {
+      color: #c4b9aa;
+      font-size: 11px;
+      margin-top: 15px;
+      line-height: 1.8;
+    }
+
+    .copyright {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      font-size: 9px;
+      color: #a89d8e;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 650px) {
+      .navbar {
+        min-height: 68px;
+        padding: 15px 6%;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .hero {
+        min-height: 490px;
+        padding: 85px 22px;
+      }
+
+      .hero-description {
+        font-size: 12px;
+      }
+
+      .collection {
+        padding: 70px 6% 80px;
+      }
+
+      .template-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        max-width: 430px;
+      }
+
+      .template-image {
+        aspect-ratio: 4 / 5;
+      }
+
+      .template-info h3 {
+        font-size: 23px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Melvin Invitation</h1>
-  <p>Digital Wedding Invitation Platform</p>
+
+  <header class="navbar">
+    <a href="#" class="brand">
+      MELVIN
+      <span>INVITATION</span>
+    </a>
+
+    <a href="#collection" class="nav-link">OUR COLLECTION</a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+
+        <div class="eyebrow">The Art of Wedding Invitation</div>
+
+        <h1>Melvin Invitation</h1>
+
+        <h2>Every Love Story Deserves a Beautiful Beginning</h2>
+
+        <div class="ornament"></div>
+
+        <p class="hero-description">
+          Abadikan momen istimewa dalam sebuah undangan digital
+          yang dirancang dengan keindahan, keanggunan,
+          dan sentuhan personal.
+        </p>
+
+        <a href="#collection" class="hero-button">
+          EXPLORE COLLECTION
+        </a>
+
+      </div>
+    </section>
+
+    <section class="collection" id="collection">
+
+      <div class="section-heading">
+
+        <div class="eyebrow">Discover Our Designs</div>
+
+        <h2>Wedding Invitation Collection</h2>
+
+        <div class="ornament"></div>
+
+        <p>
+          Pilih desain yang paling menggambarkan kisah cinta Anda.
+          <br>
+          Setiap detail dirancang dengan penuh perhatian.
+        </p>
+
+      </div>
+
+      <div class="template-grid">
+
+        <!-- TEMPLATE 1 -->
+
+        <article class="template-card">
+
+          <div class="template-image">
+            <img
+              src="/elvin-imelda/priview-invit.webp"
+              alt="Maroon Luxury Wedding Invitation"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="template-info">
+
+            <div class="template-category">Elegant Collection</div>
+
+            <h3>Maroon Luxury</h3>
+
+            <p>Classic elegance with a romantic touch.</p>
+
+            <div class="card-actions">
+
+              <a
+                href="/elvin-imelda/"
+                class="card-button preview-button"
+              >
+                LIHAT CONTOH
+              </a>
+
+              <a
+                href="https://wa.me/6283111156474?text=Halo%20Melvin%20Invitation%2C%20saya%20tertarik%20memesan%20template%20Maroon%20Luxury."
+                class="card-button order-button"
+                target="_blank"
+                rel="noopener"
+              >
+                PESAN
+              </a>
+
+            </div>
+          </div>
+        </article>
+
+        <!-- TEMPLATE 2 -->
+
+        <article class="template-card">
+
+          <div class="template-image">
+            <img
+              src="/afif-fifi/gallery5.webp"
+              alt="Matcha Strawberry Wedding Invitation"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="template-info">
+
+            <div class="template-category">Romantic Collection</div>
+
+            <h3>Matcha Strawberry</h3>
+
+            <p>Soft colors with a sweet romantic atmosphere.</p>
+
+            <div class="card-actions">
+
+              <a
+                href="/afif-fifi/"
+                class="card-button preview-button"
+              >
+                LIHAT CONTOH
+              </a>
+
+              <a
+                href="https://wa.me/6283111156474?text=Halo%20Melvin%20Invitation%2C%20saya%20tertarik%20memesan%20template%20Matcha%20Strawberry."
+                class="card-button order-button"
+                target="_blank"
+                rel="noopener"
+              >
+                PESAN
+              </a>
+
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="footer-brand">MELVIN INVITATION</div>
+
+    <p>
+      Digital Wedding Invitation
+      <br>
+      Beautifully Designed for Your Special Day.
+    </p>
+
+    <div class="copyright">
+      © 2026 Melvin Invitation. All Rights Reserved.
+    </div>
+
+  </footer>
+
 </body>
 </html>
