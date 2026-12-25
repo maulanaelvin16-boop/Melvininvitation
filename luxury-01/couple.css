@@ -1,0 +1,456 @@
+
+/* ===================================
+COUPLE SECTION
+====================================== */
+
+/* ---- Section ---- */
+.couple-section {
+  position: relative;
+  display: flex;
+  background: white;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  padding:
+    max(25px, env(safe-area-inset-top))
+    15px
+    max(25px, env(safe-area-inset-bottom));
+}
+
+/* ---- Background ---- */
+.couple-background {
+  position: absolute;
+  inset: 0;
+  background: url("herobg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* ---- Main Panel ---- */
+.couple-content {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 1000px);
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  padding: 45px 30px;
+  
+  background: rgba(255, 248, 235, 0.75);
+  
+  border: 5px solid rgba(114, 47, 55, 0.78);
+  border-radius: 28px;
+  
+  box-shadow: 
+    0 12px 35px rgba(40, 10, 20, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ===================================
+COUPLE HEADING
+====================================== */
+
+.couple-heading {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+/* ---- Title ---- */
+.couple-title {
+  margin: 0;
+  font-family: "Pinyon Script", cursive;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #722f37;
+}
+
+/* ---- Subtitle ---- */
+.couple-subtitle {
+  margin-top: 16px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 1.4px;
+  color: #4a1428;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+/* ====================================
+PERSON
+======================================= */
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ====================================
+PHOTO FRAME
+======================================= */
+
+.photo-frame {
+  display: inline-block;
+  position: relative;
+  padding: 6px;
+  margin-bottom: 30px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #FFF8EB,
+    #EAD8C5,
+    #DCC5A5
+  );
+
+  border: 1px solid rgba(114 , 40, 55, 0.5);
+
+  box-shadow:
+    0 10px 28px rgba(74, 20, 40, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+    overflow: hidden;
+}
+
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(114, 47, 55, 0.30);
+  pointer-events: none;
+}
+
+/* ====================================
+PERSON PHOTO
+======================================= */
+
+.person-photo {
+  display: block;
+  width: 230px;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+/* ==========================================
+   GROOM PHOTO — INDEPENDENT CONTROL
+============================================= */
+
+.photo-frame-groom {
+  /* Posisi frame */
+  transform: translateX(0);
+}
+
+.person-photo-groom {
+  /* Ukuran foto */
+  width: 230px;
+  height: 330px;
+
+  /* Pengaturan gambar */
+  object-fit: cover;
+  object-position: 95% center;
+}
+
+
+/* ==========================================
+   BRIDE PHOTO — INDEPENDENT CONTROL
+============================================= */
+
+.photo-frame-bride {
+  /* Posisi frame */
+  transform: translateX(0);
+}
+
+.person-photo-bride {
+  /* Ukuran foto */
+  width: 230px;
+  height: 330px;
+
+  /* Pengaturan gambar */
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(2);
+}
+
+
+/* ====================================
+PHOTO HOVER
+======================================= */
+
+.person:hover .photo-frame {
+  transform:
+    translateY(-4px)
+    scale(1.02);
+
+  box-shadow:
+    0 16px 36px rgba(114, 47, 55, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ======================================
+PERSON NAME
+========================================= */
+
+.person-name {
+  font-family: "Alex Brush", cursive;
+  margin-top: 10px;
+  margin-bottom: 18px;
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: 0.95;
+  color: #722f37;
+}
+
+.person-full-name {
+  font-family: "Lora", serif;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #4a1428;
+}
+
+.person-description {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 2;
+  letter-spacing: 0.35px;
+  color: #4a1428;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+INSTAGRAM BUTTON
+======================================================== */
+
+.person-instagram {
+  width: 44px;
+  height: 44px;
+  margin-top: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+
+  border: 1px solid rgba(184, 32, 69, 0.35);
+  color: #722f37;
+  background: rgba(255, 248, 243, 0.45);
+
+  transition: all 0.35s ease;
+}
+
+.person-instagram i {
+  font-size: 1rem;
+}
+
+.person-instagram:hover {
+  background: #4a1428;
+  border-color: #4a1428;
+  color: #FFFFFF;
+}
+
+/* ==========================================
+COUPLE DIVIDER
+============================================= */
+
+.couple-divider {
+  display: block;
+  width: 18%;
+  max-width: 35px;
+  height: auto;
+  object-fit: contain;
+  margin: 3rem auto;
+  flex-shrink: 0;
+  
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ===========================================
+ORNAMENT OVERRIDE
+============================================== */
+
+/* ---- Flower Ornament ---- */
+.couple-section .flower-ornament {
+  z-index: 2;
+  opacity: 1;
+}
+
+/* ---- Bottom Left ---- */
+.couple-section .flower-left {
+  width: 35%;
+  max-width: 320px;
+  left: 13%;
+  bottom: -4%;
+  transform: rotate(45deg) scaleX(-1);
+  transform-origin: left bottom;
+}
+
+/* ---- Bottom Right ---- */
+.couple-section .flower-right {
+  width: 35%;
+  max-width: 320px;
+  right: -14%;
+  bottom: 2%;
+  transform: rotate(-45deg);
+  transform-origin: right bottom;
+}
+
+/* ---- Bottom Center Left ---- */
+.couple-section .flower-center {
+  width: 64%;
+  left: 46%;
+  margin-left: -42%;
+  bottom: -9%;
+}
+
+/* ---- Bottom Center Right ---- */
+.couple-section .flower-center-second {
+  width: 64%;
+  left: 46%;
+  margin-left: -12%;
+  bottom: -9%;
+  transform: scaleX(-1);
+}
+
+/* ---- Middle Left ---- */
+.couple-section .flower-middle-left {
+  width: 67%;
+  max-width: 290px;
+  bottom: -2%;
+  left: 33%;
+  transform: scaleX(-1);
+  z-index: 1;
+  transform-origin: left center;
+  
+}
+
+.couple-section .flower-middle-right {
+  width: 67%;
+  max-width: 290px;
+  bottom: -2%;
+  right: -34%;
+  z-index: 1;
+  transform-origin: right center;
+}
+
+/* ---- Top Left ---- */
+.couple-section .flower-left-top-couple {
+  width: 68%;
+  top: 4%;
+  left: 43%;
+  transform: translateY(-50%) scaleX(-1);
+  transform-origin: left center;
+  opacity: 0.8;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+
+/* ---- Top Right ---- */
+.couple-section .flower-right-middle-couple {
+  width: 68%;
+  bottom: 24%;
+  right: -24%;
+  transform: translateY(-50%);
+  transform-origin: right center;
+  opacity: 0.8;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---- Sway Animation ---- */
+@keyframes swayFlowerRightMiddleCouple {
+  0% {
+    transform:
+      translateY(-50%)
+      rotate(0deg);
+  }
+  
+  25% {
+    transform:
+      translateY(-49%)
+      rotate(2deg);
+  }
+  
+  50% {
+    transform:
+      translateY(-50%)
+      rotate(0deg);
+  }
+  
+  75% {
+    transform:
+      translateY(-50%)
+      rotate(-2deg);
+  }
+  
+  100% {
+    transform:
+      translateY(-50%)
+      rotate(0deg);
+  }
+}
+
+/* ---- Animation Trigger ---- */
+.couple-section .flower-right-middle-couple {
+animation:
+swayFlowerRightMiddleCouple 5s ease-in-out infinite;
+}
+
+/* =====================================================
+REVEAL
+======================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform .75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======================================================
+CASCADE DELAY
+========================================================= */
+
+.couple-heading {
+  transition-delay: 0ms;
+}
+
+.groom {
+  transition-delay: 600ms;
+}
+
+.couple-divider {
+  transition-delay: 900ms;
+}
+
+.bride {
+  transition-delay: 1200ms;
+}
