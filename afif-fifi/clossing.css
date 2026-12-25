@@ -501,3 +501,44 @@ DESCRIPTION
   color: #128C7E;
   transform: scale(1.15);
 }
+
+/* =================================
+   FOOTER ICONS
+================================= */
+
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 10px;
+}
+
+/* WEBSITE */
+.footer-website {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  
+  width: 38px;
+  height: 38px;
+  
+  color: #FFF8EB;
+  font-size: 1.45rem;
+  
+  text-decoration: none;
+  
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.footer-website:hover {
+  color: #C5A46D;
+  transform: scale(1.15);
+}
+
+/* WHATSAPP */
+.footer-whatsapp {
+  margin-top: 0;
+}
