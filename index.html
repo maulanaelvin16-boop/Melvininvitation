@@ -12,9 +12,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
   <style>
+
+    /* ========================================
+       ROOT & RESET
+    ======================================== */
+
     :root {
       --ivory: #f7f3eb;
       --cream: #eee7da;
@@ -48,15 +54,20 @@
       color: inherit;
     }
 
-    /* NAVIGATION */
+
+    /* ========================================
+       NAVIGATION
+    ======================================== */
 
     .navbar {
       width: 100%;
       min-height: 78px;
       padding: 18px 7%;
+
       display: flex;
       justify-content: space-between;
       align-items: center;
+
       border-bottom: 1px solid rgba(182,154,104,.2);
       background: rgba(247,243,235,.95);
     }
@@ -82,16 +93,26 @@
       font-size: 12px;
       letter-spacing: 1px;
       color: var(--muted);
+      transition: .3s;
     }
 
-    /* HERO */
+    .nav-link:hover {
+      color: var(--maroon);
+    }
+
+
+    /* ========================================
+       HERO
+    ======================================== */
 
     .hero {
       min-height: 570px;
       padding: 100px 20px 95px;
+
       display: flex;
       justify-content: center;
       align-items: center;
+
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -101,10 +122,13 @@
     .hero::after {
       content: "";
       position: absolute;
+
       width: 300px;
       height: 300px;
+
       border: 1px solid rgba(182,154,104,.2);
       border-radius: 50%;
+
       pointer-events: none;
     }
 
@@ -153,6 +177,7 @@
     .hero-description {
       max-width: 470px;
       margin: 25px auto 32px;
+
       font-size: 13px;
       line-height: 2;
       color: var(--muted);
@@ -161,10 +186,13 @@
     .hero-button {
       display: inline-block;
       padding: 14px 29px;
+
       background: var(--maroon);
       color: white;
+
       font-size: 10px;
       letter-spacing: 2px;
+
       transition: .3s;
     }
 
@@ -177,32 +205,39 @@
       width: 75px;
       height: 1px;
       background: var(--gold);
+
       margin: 28px auto;
       position: relative;
     }
 
     .ornament::after {
       content: "✦";
+
       position: absolute;
       top: -9px;
       left: 50%;
+
       transform: translateX(-50%);
       padding: 0 9px;
+
       background: var(--ivory);
       color: var(--gold);
       font-size: 13px;
     }
 
-    /* COLLECTION */
+
+    /* ========================================
+       COLLECTION
+    ======================================== */
 
     .collection {
-      padding: 85px 7% 105px;
+      padding: 85px 5% 105px;
       background: var(--white);
     }
 
     .section-heading {
       text-align: center;
-      margin-bottom: 55px;
+      margin-bottom: 50px;
     }
 
     .section-heading .eyebrow {
@@ -223,38 +258,65 @@
       line-height: 1.8;
     }
 
+
+    /* ========================================
+       TEMPLATE GRID
+    ======================================== */
+
     .template-grid {
-      max-width: 1080px;
+      max-width: 1200px;
       margin: auto;
+
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 35px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
 
+
+    /* ========================================
+       TEMPLATE CARD
+    ======================================== */
+
     .template-card {
+      min-width: 0;
+
       background: var(--ivory);
-      padding: 13px;
+      padding: 8px;
+
       border: 1px solid rgba(182,154,104,.25);
+
       transition: .35s;
     }
 
     .template-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 15px 35px rgba(51,44,39,.09);
+      transform: translateY(-5px);
+
+      box-shadow:
+        0 15px 35px rgba(51,44,39,.09);
     }
+
+
+    /* ========================================
+       TEMPLATE IMAGE
+       STANDARD RATIO 9:16
+    ======================================== */
 
     .template-image {
       width: 100%;
       aspect-ratio: 4 / 5;
+      max-height: 280px;
+      margin: auto;
       overflow: hidden;
       background: var(--cream);
-      position: relative;
     }
 
     .template-image img {
       width: 100%;
       height: 100%;
+
       object-fit: cover;
+      object-position: center;
+
       display: block;
       transition: transform .6s;
     }
@@ -263,43 +325,63 @@
       transform: scale(1.04);
     }
 
+
+    /* ========================================
+       TEMPLATE INFORMATION
+    ======================================== */
+
     .template-info {
       text-align: center;
-      padding: 25px 12px 15px;
+      padding: 12px 5px 8px;
     }
 
     .template-category {
-      font-size: 9px;
-      letter-spacing: 3px;
+      font-size: 8px;
+      letter-spacing: 2px;
       color: var(--gold);
       text-transform: uppercase;
+      line-height: 1.6;
     }
 
     .template-info h3 {
       font-family: "Playfair Display", serif;
-      font-size: 25px;
+      font-size: 17px;
       font-weight: 400;
+
       color: var(--maroon);
-      margin: 12px 0 8px;
+
+      margin: 6px 0 4px;
     }
 
     .template-info p {
       color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 23px;
+      font-size: 9px;
+      line-height: 1.5;
+
+      margin-bottom: 10px;
     }
+
+
+    /* ========================================
+       CARD BUTTONS
+    ======================================== */
 
     .card-actions {
       display: flex;
       justify-content: center;
-      gap: 9px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .card-button {
-      padding: 12px 18px;
-      font-size: 9px;
-      letter-spacing: 1px;
+      display: inline-block;
+
+      padding: 9px 8px;
+
+      font-size: 8px;
+      letter-spacing: .5px;
+      text-align: center;
+
       transition: .3s;
       border: 1px solid var(--maroon);
     }
@@ -322,11 +404,16 @@
       background: #5f0018;
     }
 
-    /* FOOTER */
+
+    /* ========================================
+       FOOTER
+    ======================================== */
 
     footer {
       padding: 55px 20px 30px;
+
       text-align: center;
+
       background: #332c27;
       color: var(--white);
     }
@@ -348,14 +435,21 @@
     .copyright {
       margin-top: 35px;
       padding-top: 20px;
+
       border-top: 1px solid rgba(255,255,255,.12);
+
       font-size: 9px;
       color: #a89d8e;
     }
 
-    /* RESPONSIVE */
+
+    /* ========================================
+       MOBILE RESPONSIVE
+       2 COLUMNS
+    ======================================== */
 
     @media (max-width: 650px) {
+
       .navbar {
         min-height: 68px;
         padding: 15px 6%;
@@ -363,6 +457,10 @@
 
       .brand {
         font-size: 16px;
+      }
+
+      .nav-link {
+        font-size: 10px;
       }
 
       .hero {
@@ -375,47 +473,101 @@
       }
 
       .collection {
-        padding: 70px 6% 80px;
+        padding: 60px 4% 75px;
+      }
+
+      .section-heading {
+        margin-bottom: 35px;
       }
 
       .template-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        max-width: 430px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
 
+      .template-card {
+        padding: 6px;
+      }
+      
       .template-image {
-        aspect-ratio: 4 / 5;
+        max-height: 180px;
+      }
+
+      .template-info {
+        padding: 13px 3px 9px;
+      }
+
+      .template-category {
+        font-size: 7px;
+        letter-spacing: 1px;
       }
 
       .template-info h3 {
-        font-size: 23px;
+        font-size: 17px;
+        margin: 8px 0 5px;
       }
+
+      .template-info p {
+        font-size: 9px;
+        margin-bottom: 12px;
+      }
+
+      .card-actions {
+        gap: 5px;
+      }
+
+      .card-button {
+        padding: 8px 6px;
+        font-size: 7px;
+        letter-spacing: .3px;
+      }
+
     }
+
+
   </style>
 </head>
 
+
 <body>
 
+  <!-- ========================================
+       NAVIGATION
+  ======================================== -->
+
   <header class="navbar">
+
     <a href="#" class="brand">
       MELVIN
       <span>INVITATION</span>
     </a>
 
-    <a href="#collection" class="nav-link">OUR COLLECTION</a>
+    <a href="#collection" class="nav-link">
+      OUR COLLECTION
+    </a>
+
   </header>
+
 
   <main>
 
+    <!-- ========================================
+         HERO
+    ======================================== -->
+
     <section class="hero">
+
       <div class="hero-content">
 
-        <div class="eyebrow">The Art of Digital Invitation</div>
+        <div class="eyebrow">
+          The Art of Digital Invitation
+        </div>
 
         <h1>Melvin Invitation</h1>
 
-        <h2>Every Love Story Deserves a Beautiful Beginning</h2>
+        <h2>
+          Every Love Story Deserves a Beautiful Beginning
+        </h2>
 
         <div class="ornament"></div>
 
@@ -430,13 +582,21 @@
         </a>
 
       </div>
+
     </section>
+
+
+    <!-- ========================================
+         COLLECTION
+    ======================================== -->
 
     <section class="collection" id="collection">
 
       <div class="section-heading">
 
-        <div class="eyebrow">Discover Our Designs</div>
+        <div class="eyebrow">
+          Discover Our Designs
+        </div>
 
         <h2>Wedding Invitation Collection</h2>
 
@@ -450,27 +610,39 @@
 
       </div>
 
+
+      <!-- TEMPLATE GRID -->
+
       <div class="template-grid">
 
-        <!-- TEMPLATE 1 -->
+
+        <!-- ========================================
+             TEMPLATE 1 - DUSTY PINK
+        ======================================== -->
 
         <article class="template-card">
 
           <div class="template-image">
+
             <img
               src="/luxury-02/priview-template.png"
               alt="Dusty Pink Wedding Invitation"
               loading="lazy"
             >
+
           </div>
 
           <div class="template-info">
 
-            <div class="template-category">Romantic Collection</div>
+            <div class="template-category">
+              Romantic Collection
+            </div>
 
             <h3>Dusty Pink</h3>
 
-            <p>Soft colors with a sweet romantic atmosphere.</p>
+            <p>
+              Soft colors with a sweet romantic atmosphere.
+            </p>
 
             <div class="card-actions">
 
@@ -491,28 +663,39 @@
               </a>
 
             </div>
+
           </div>
+
         </article>
 
-        <!-- TEMPLATE 2 -->
+
+        <!-- ========================================
+             TEMPLATE 2 - MAROON LUXURY
+        ======================================== -->
 
         <article class="template-card">
 
           <div class="template-image">
+
             <img
-              src="/luxury-01/priview-template.jpg"
+              src="/luxury-01/priview-template.png"
               alt="Maroon Luxury Wedding Invitation"
               loading="lazy"
             >
+
           </div>
 
           <div class="template-info">
 
-            <div class="template-category">Elegant Collection</div>
+            <div class="template-category">
+              Elegant Collection
+            </div>
 
             <h3>Maroon Luxury</h3>
 
-            <p>classisc elegant with a romantic touch.</p>
+            <p>
+              Classic elegance with a romantic touch.
+            </p>
 
             <div class="card-actions">
 
@@ -533,17 +716,34 @@
               </a>
 
             </div>
+
           </div>
+
         </article>
 
+
+        <!-- ========================================
+             TEMPLATE BERIKUTNYA
+             Tambahkan template baru di sini.
+        ======================================== -->
+
+
       </div>
+
     </section>
 
   </main>
 
+
+  <!-- ========================================
+       FOOTER
+  ======================================== -->
+
   <footer>
 
-    <div class="footer-brand">MELVIN INVITATION</div>
+    <div class="footer-brand">
+      MELVIN INVITATION
+    </div>
 
     <p>
       Digital Wedding Invitation
@@ -556,6 +756,7 @@
     </div>
 
   </footer>
+
 
 </body>
 </html>
